@@ -232,7 +232,7 @@ class CsaPlugin(p.SingletonPlugin, DefaultTranslation):
             """
             return tk.render("home/index.html")
 
-        @bp.route("/api-help")
+        @bp.route("/API")
         def api_help():
             """
             Renders a help page for the API.
