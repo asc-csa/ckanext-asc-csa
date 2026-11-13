@@ -5,7 +5,7 @@
 
     <section class="csa-home-search">
       <h1 class="mrgn-tp-md">
-        {%- if h.lang() == 'fr' -%}Portail des données et informations ouvertes{%- else -%}Open data and information Portal{%- endif -%}
+        {%- if h.lang() == 'fr' -%}Portail des données et informations ouvertes{%- else -%}Open Data and Information Portal{%- endif -%}
       </h1>
       <p class="csa-home-lead">{{ _('Search for data and information from the Canadian Space Agency.') }}</p>
       <form class="csa-home-search-form" action="{{ h.url_for('dataset.search') }}" method="get" role="search">
