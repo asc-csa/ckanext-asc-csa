@@ -187,14 +187,15 @@
                                      {%endif%}
                                      -->
           {% elif field_to_show in ['date_published', 'date_created', 'date_captured', 'date_modified'] %}
-            {# Issue #227: wrap dataset dates in <time class="nowrap"> so the
-               yyyy-MM-dd value is marked up semantically and never wraps
-               across lines. The schema stores these fields as ISO date
-               strings, so the value is also valid for the datetime attribute. #}
             {% if field_title and field_value %}
+              {% set date_value = h.csa_date_only(field_value) %}
               <li class="list-group-item">
                 <strong>{{ field_title }}:</strong>
-                <time class="nowrap" datetime="{{ field_value }}">{{ field_value }}</time>
+                {% if date_value %}
+                  <time class="nowrap" datetime="{{ date_value }}">{{ date_value }}</time>
+                {% else %}
+                  {{ field_value }}
+                {% endif %}
               </li>
             {% endif %}
           {% elif field_to_show=='license_id' %}

@@ -136,6 +136,7 @@ class CsaPlugin(p.SingletonPlugin, DefaultTranslation):
         return {
             "csa_normalize_strip_accents": helpers.normalize_strip_accents,
             "get_license": helpers.get_license,
+            "csa_date_only": helpers.csa_date_only,
             "csa_get_translated_t": helpers.get_translated_t,
             "csa_get_field_descriptions": helpers.csa_get_field_descriptions,
             "csa_get_field_description": helpers.csa_get_field_description,

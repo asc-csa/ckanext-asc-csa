@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import json
+from datetime import date
 from urllib.parse import urlsplit
 from ckan.model import Package
 import ckan.model as model
@@ -11,6 +12,14 @@ from os import path
 
 def get_license(license_id):
     return Package.get_license_register().get(license_id)
+
+
+def csa_date_only(value):
+    """Format an ISO date or timestamp without changing its calendar date."""
+    try:
+        return date.fromisoformat(str(value)[:10]).isoformat()
+    except ValueError:
+        return ""
 
 
 def normalize_strip_accents(s):
