@@ -1,0 +1,18 @@
+{% extends "page.html" %}
+
+{% block subtitle %}{{ _('Business Glossary') }}{% endblock %}
+
+{% block secondary %}{% endblock %}
+
+{% block primary %}
+  <article class="module">
+    <div class="module-content">
+      <h1 id="wb-cont">{{ _('Business Glossary') }}</h1>
+      {% if h.lang() == 'fr' %}
+        {% snippet 'content/snippets/business_glossary_fr.html' %}
+      {% else %}
+        {% snippet 'content/snippets/business_glossary_en.html' %}
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}

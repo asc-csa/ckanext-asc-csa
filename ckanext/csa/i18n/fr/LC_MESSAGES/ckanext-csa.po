@@ -103,6 +103,9 @@ msgstr "Enregistrer"
 msgid "Search Tips"
 msgstr "Astuces de recherche"
 
+msgid "Business Glossary"
+msgstr "Glossaire opérationnel"
+
 #: ckanext/csa/plugin.py:231
 msgid "Data or information"
 msgstr "Données ou information"

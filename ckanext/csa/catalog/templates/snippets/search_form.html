@@ -6,6 +6,7 @@
 {% block search_tips %}
   <div class="csa-search-tools">
     {{ super() }}
+    {% snippet 'snippets/business_glossary_link.html' %}
     {% if h.plugin_loaded('search_export') %}
       {% snippet 'snippets/search_export_link.html', query=query, count=count, type=type, fields=fields %}
     {% endif %}

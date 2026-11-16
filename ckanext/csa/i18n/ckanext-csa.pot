@@ -489,6 +489,9 @@ msgstr ""
 msgid "Search Tips"
 msgstr ""
 
+msgid "Business Glossary"
+msgstr ""
+
 #: ckanext/csa/templates/feedback/snippets/feedback_form.html:14
 msgid "Provide feedback on this dataset"
 msgstr ""

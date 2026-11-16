@@ -1,7 +1,4 @@
-"""
-Flask views for the data catalogue: governance status updates and the
-administrator reports.
-"""
+"""Flask views for the data catalogue."""
 from __future__ import annotations
 
 from datetime import date
@@ -20,6 +17,11 @@ REPORT_FORMATS = {
     "csv": "text/csv; charset=utf-8",
     "html": "text/html; charset=utf-8",
 }
+
+
+@blueprint.route("/business-glossary")
+def business_glossary():
+    return tk.render("content/business_glossary.html")
 
 
 def _require_sysadmin():

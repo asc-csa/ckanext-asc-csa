@@ -1,0 +1,8 @@
+{% ckan_extends %}
+
+{% block home_search_links %}
+  <div class="csa-search-tools mrgn-tp-sm">
+    <a href="{{ h.url_for('csa.search_tips') }}"><i class="fa fa-question-circle" aria-hidden="true"></i> {{ _('Search Tips') }}</a>
+    {% snippet 'snippets/business_glossary_link.html' %}
+  </div>
+{% endblock %}
