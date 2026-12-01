@@ -1132,3 +1132,187 @@ msgstr ""
 #: ckanext/csa/helpers.py ckanext/csa/plugin.py
 msgid "Use http://, https:// or a relative URL for spotlight links and images."
 msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Lineage"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Derived from"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Source for"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Uses"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Used by"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Child of"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Parent of"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Related to"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Depth"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Show"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Upstream and downstream"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Upstream"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Downstream"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Apply"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Invalid lineage options."
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "This view is limited to 100 records. Reduce the depth or open another dataset to explore further."
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Relationship list"
+msgstr ""
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "No recorded relationships in this view."
+msgstr ""
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Current dataset"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationships"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "View lineage"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Add relationship"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "This dataset"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Related dataset"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a relationship type"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a related dataset"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Description (English)"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Description (French)"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Save description"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Remove relationship"
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "No relationships yet."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a relationship type."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a related dataset."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a different dataset."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose an active dataset."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Descriptions must be 4,000 characters or fewer."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "This relationship already exists. Edit its description below."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Could not save the relationship. Check the supplied values."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "The dataset or relationship no longer exists. Reload this page and try again."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "You need permission to edit both datasets."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationship removed."
+msgstr ""
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationship saved."
+msgstr ""
+
+#: ckanext/csa/catalog/templates/package/relationships.html
+msgid "No other datasets are available for you to edit."
+msgstr ""
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Lineage view"
+msgstr ""
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Graph"
+msgstr ""
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "List"
+msgstr ""

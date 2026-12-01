@@ -2305,3 +2305,187 @@ msgstr "Les sections en vedette ont été mises à jour."
 #: ckanext/csa/helpers.py ckanext/csa/plugin.py
 msgid "Use http://, https:// or a relative URL for spotlight links and images."
 msgstr "Utilisez http://, https:// ou une URL relative pour les liens et les images en vedette."
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Lineage"
+msgstr "Traçabilité"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Derived from"
+msgstr "Dérivé de"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Source for"
+msgstr "Source de"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Uses"
+msgstr "Utilise"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Used by"
+msgstr "Utilisé par"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Child of"
+msgstr "Enfant de"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Parent of"
+msgstr "Parent de"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Related to"
+msgstr "Lié à"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Depth"
+msgstr "Profondeur"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Show"
+msgstr "Afficher"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Upstream and downstream"
+msgstr "En amont et en aval"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Upstream"
+msgstr "En amont"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Downstream"
+msgstr "En aval"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Apply"
+msgstr "Appliquer"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Invalid lineage options."
+msgstr "Options de traçabilité non valides."
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "This view is limited to 100 records. Reduce the depth or open another dataset to explore further."
+msgstr "Cette vue est limitée à 100 dossiers. Réduisez la profondeur ou ouvrez un autre jeu de données pour poursuivre l’exploration."
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "Relationship list"
+msgstr "Liste des relations"
+
+#: ckanext/csa/catalog/lineage.py ckanext/csa/catalog/templates/package/lineage.html
+msgid "No recorded relationships in this view."
+msgstr "Aucune relation consignée dans cette vue."
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Current dataset"
+msgstr "Jeu de données actuel"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationships"
+msgstr "Relations"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "View lineage"
+msgstr "Voir la traçabilité"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Add relationship"
+msgstr "Ajouter une relation"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "This dataset"
+msgstr "Ce jeu de données"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Related dataset"
+msgstr "Jeu de données associé"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a relationship type"
+msgstr "Choisir un type de relation"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a related dataset"
+msgstr "Choisir un jeu de données associé"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Description (English)"
+msgstr "Description (anglais)"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Description (French)"
+msgstr "Description (français)"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Save description"
+msgstr "Enregistrer la description"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Remove relationship"
+msgstr "Supprimer la relation"
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "No relationships yet."
+msgstr "Aucune relation pour le moment."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a relationship type."
+msgstr "Choisissez un type de relation."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a related dataset."
+msgstr "Choisissez un jeu de données associé."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose a different dataset."
+msgstr "Choisissez un autre jeu de données."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Choose an active dataset."
+msgstr "Choisissez un jeu de données actif."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Descriptions must be 4,000 characters or fewer."
+msgstr "Les descriptions doivent contenir au maximum 4 000 caractères."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "This relationship already exists. Edit its description below."
+msgstr "Cette relation existe déjà. Modifiez sa description ci-dessous."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Could not save the relationship. Check the supplied values."
+msgstr "Impossible d’enregistrer la relation. Vérifiez les valeurs saisies."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "The dataset or relationship no longer exists. Reload this page and try again."
+msgstr "Le jeu de données ou la relation n’existe plus. Rechargez cette page et réessayez."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "You need permission to edit both datasets."
+msgstr "Vous devez avoir la permission de modifier les deux jeux de données."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationship removed."
+msgstr "Relation supprimée."
+
+#: ckanext/csa/catalog/views.py ckanext/csa/catalog/templates/package/relationships.html
+msgid "Relationship saved."
+msgstr "Relation enregistrée."
+
+#: ckanext/csa/catalog/templates/package/relationships.html
+msgid "No other datasets are available for you to edit."
+msgstr "Aucun autre jeu de données n’est disponible pour modification."
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Lineage view"
+msgstr "Vue de traçabilité"
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "Graph"
+msgstr "Graphique"
+
+#: ckanext/csa/catalog/templates/package/lineage.html
+msgid "List"
+msgstr "Liste"

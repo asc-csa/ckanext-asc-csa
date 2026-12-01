@@ -385,6 +385,21 @@ class CsaCatalogPlugin(CsaPlugin):
 
     p.implements(p.IClick)
     p.implements(p.IConfigDeclaration)
+    p.implements(p.IActions)
+    p.implements(p.IAuthFunctions)
+
+    def get_actions(self):
+        from ckanext.csa.catalog import lineage
+        return {name: getattr(lineage, name) for name in (
+            "csa_lineage_create", "csa_lineage_update", "csa_lineage_delete", "csa_lineage_list",
+        )}
+
+    def get_auth_functions(self):
+        from ckanext.csa.catalog import lineage
+        return {
+            "csa_lineage_create": lineage.auth_edit, "csa_lineage_update": lineage.auth_edit,
+            "csa_lineage_delete": lineage.auth_edit, "csa_lineage_list": lineage.auth_show,
+        }
 
     def get_commands(self):
         from ckanext.csa.catalog.cli import catalog

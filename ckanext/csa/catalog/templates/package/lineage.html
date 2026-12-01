@@ -1,0 +1,100 @@
+{% extends "package/read_base.html" %}
+
+{% block primary_content_inner %}
+  <h1 id="wb-cont">{{ _('Lineage') }}: {{ h.dataset_display_name(pkg) }}</h1>
+  {% asset 'csa/csa-lineage-css' %}
+  <div class="csa-lineage"{% if lineage.edges %} data-module="csa-lineage"{% endif %}>
+    <form method="get" class="csa-lineage-filters mrgn-bttm-md">
+      <input type="hidden" id="lineage-view" name="view" value="{{ view }}">
+      <label for="lineage-depth">{{ _('Depth') }}</label>
+      <select id="lineage-depth" name="depth" class="form-control">
+        {% for value in range(1, 5) %}<option value="{{ value }}"{% if value == depth %} selected{% endif %}>{{ value }}</option>{% endfor %}
+      </select>
+      <label for="lineage-direction">{{ _('Show') }}</label>
+      <select id="lineage-direction" name="direction" class="form-control">
+        {% for value, label in [('both', _('Upstream and downstream')), ('upstream', _('Upstream')), ('downstream', _('Downstream'))] %}
+          <option value="{{ value }}"{% if value == direction %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <div class="csa-lineage-actions">
+        <button class="btn btn-default" type="submit">{{ _('Apply') }}</button>
+        {% if h.check_access('package_update', {'id': pkg.id}) %}
+          {% link_for _('Edit'), named_route='csa_catalog.dataset_relationships', id=pkg.name, class_='btn btn-default', icon='pencil' %}
+        {% endif %}
+      </div>
+      {% if lineage.edges %}
+        <div class="btn-group csa-lineage-views" data-lineage="views" role="tablist" aria-label="{{ _('Lineage view') }}" hidden>
+          <button type="button" class="btn btn-default" id="lineage-graph-tab" role="tab" aria-controls="lineage-graph-panel" aria-selected="true" data-lineage-view="graph"><i class="fa fa-sitemap" aria-hidden="true"></i> {{ _('Graph') }}</button>
+          <button type="button" class="btn btn-default" id="lineage-list-tab" role="tab" aria-controls="lineage-list-panel" aria-selected="false" tabindex="-1" data-lineage-view="list"><i class="fa fa-list" aria-hidden="true"></i> {{ _('List') }}</button>
+        </div>
+      {% endif %}
+    </form>
+    {% if lineage.truncated %}
+      <p class="alert alert-info">{{ _('This view is limited to 100 records. Reduce the depth or open another dataset to explore further.') }}</p>
+    {% endif %}
+    {% if lineage.edges %}
+      {% asset 'csa/csa-lineage' %}
+      <script type="application/json" data-lineage="data">{{ lineage|tojson }}</script>
+      <div id="lineage-graph-panel" data-lineage="visual" role="tabpanel" aria-labelledby="lineage-graph-tab" hidden>
+        <div id="lineage-graph" data-lineage="graph" class="csa-lineage-graph" role="region" aria-label="{{ _('Lineage') }}" tabindex="0">
+          <div class="csa-lineage-canvas" data-lineage="canvas">
+            <svg data-lineage="connections" class="csa-lineage-connections" aria-hidden="true" focusable="false"></svg>
+            {% for node in lineage.nodes.values() %}
+              <article data-lineage-node="{{ node.id }}" class="csa-lineage-card{% if node.is_center %} is-current{% endif %}">
+                <div class="csa-lineage-card-meta">
+                  <span><i class="fa fa-database" aria-hidden="true"></i> {{ node.type }}</span>
+                  {% if node.is_center %}<span class="csa-lineage-current">{{ _('Current dataset') }}</span>{% endif %}
+                </div>
+                <a class="csa-lineage-card-title" href="{{ node.url }}">{{ node.title }}</a>
+                {% if node.summary %}<p>{{ node.summary }}</p>{% endif %}
+                {% if node.relationships %}
+                  <ul class="wb-inv">
+                    {% for relation in node.relationships %}<li>{{ relation.label }} — {{ relation.title }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            {% endfor %}
+            {% for edge in lineage.edges %}
+              <span data-lineage-edge="{{ edge.id }}" class="csa-lineage-edge-label" aria-hidden="true">{{ edge.label }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <section id="lineage-list-panel" class="panel panel-primary csa-lineage-list" role="region" aria-labelledby="lineage-list">
+        <div class="panel-heading"><h2 id="lineage-list" class="panel-title" tabindex="-1">{{ _('Relationship list') }}</h2></div>
+        {% for source in lineage.nodes.values()|sort(attribute='title') %}
+          {% set edges = lineage.edges|selectattr('source', 'equalto', source.id)|list %}
+          {% if edges %}
+            <div class="csa-lineage-group">
+              <div class="csa-lineage-group-heading">
+                <h3><a href="{{ source.url }}">{{ source.title }}</a></h3>
+                <div class="csa-lineage-group-meta">
+                  <span>{{ source.type }}</span>
+                  {% if source.is_center %}<span class="csa-lineage-current">{{ _('Current dataset') }}</span>{% endif %}
+                </div>
+              </div>
+              <ul class="csa-lineage-relations">
+                {% for edge in edges %}
+                  {% set target = lineage.nodes[edge.target] %}
+                  <li>
+                    <span class="csa-lineage-relation-label">{{ edge.label }}</span>
+                    <div>
+                      <a class="csa-lineage-target" href="{{ target.url }}">{{ target.title }}</a>
+                      <div class="csa-lineage-group-meta">
+                        <span>{{ target.type }}</span>
+                        {% if target.is_center %}<span class="csa-lineage-current">{{ _('Current dataset') }}</span>{% endif %}
+                      </div>
+                      {% if edge.description %}<p{% if edge.description_lang %} lang="{{ edge.description_lang }}"{% endif %}>{{ edge.description }}</p>{% endif %}
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </section>
+    {% else %}
+      <p>{{ _('No recorded relationships in this view.') }}</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,198 @@
+.csa-lineage-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+.csa-lineage-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.csa-lineage-filters label {
+    margin: 0;
+}
+.csa-lineage-filters .form-control {
+    width: auto;
+    max-width: 100%;
+}
+.csa-lineage-views {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+.csa-lineage-views .btn[aria-selected="true"] {
+    background: #2572b4;
+    color: #fff;
+    border-color: #1c578a;
+    box-shadow: inset 0 -3px 0 #163f60;
+}
+.csa-lineage-views .btn:focus-visible {
+    outline: 3px solid #243746;
+    outline-offset: 3px;
+    z-index: 3;
+}
+.csa-lineage-graph {
+    overflow: auto;
+    border: 1px solid #c9d7e3;
+    border-radius: 6px;
+    background: #f5f8fb;
+}
+.csa-lineage-canvas {
+    position: relative;
+}
+.csa-lineage-connections {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.csa-lineage-card {
+    position: absolute;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #bdcddd;
+    border-top: 4px solid #2572b4;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgb(36 55 70 / 8%);
+    overflow-wrap: anywhere;
+}
+.csa-lineage-card.is-current {
+    border: 2px solid #2572b4;
+    border-top-width: 4px;
+    background: #edf5fc;
+    box-shadow: 0 3px 12px rgb(37 114 180 / 18%);
+}
+.csa-lineage-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #526777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.csa-lineage-card-meta .fa {
+    color: #2572b4;
+    margin-right: 4px;
+}
+.csa-lineage-current {
+    padding: 2px 8px;
+    border-radius: 3px;
+    color: #fff;
+    background: #2572b4;
+    font-weight: 600;
+}
+.csa-lineage-card-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.csa-lineage-card p {
+    margin: 10px 0 0;
+    color: #465b6c;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.csa-lineage-group {
+    overflow-wrap: anywhere;
+}
+.csa-lineage-group + .csa-lineage-group {
+    border-top: 1px solid #bdcddd;
+}
+.csa-lineage-group-heading {
+    padding: 16px;
+    background: #f5f8fb;
+}
+.csa-lineage-group-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.csa-lineage-group-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: #526777;
+    font-size: 13px;
+}
+.csa-lineage-relations {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.csa-lineage-relations li {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 16px;
+    border-top: 1px solid #d4dfe8;
+}
+.csa-lineage-relation-label {
+    color: #465b6c;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.csa-lineage-target {
+    font-weight: 600;
+}
+.csa-lineage-relations p {
+    margin: 10px 0 0;
+    white-space: pre-wrap;
+}
+@media (max-width: 600px) {
+    .csa-lineage-relations li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.csa-lineage-card:focus-within {
+    outline: 3px solid #243746;
+    outline-offset: 3px;
+}
+.csa-lineage-edge-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 3px 8px;
+    border: 1px solid #d4dfe8;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+.csa-lineage [hidden] {
+    display: none !important;
+}
+.csa-lineage-list .panel-title,
+.csa-relationships .panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+.csa-relationship-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+@media (forced-colors: active) {
+    .csa-lineage-views .btn[aria-selected="true"] {
+        border-bottom: 4px solid Highlight;
+    }
+    .csa-lineage-connections path {
+        stroke: CanvasText;
+    }
+    .csa-lineage-connections marker path {
+        fill: CanvasText;
+    }
+    .csa-lineage-card.is-current {
+        outline: 2px solid Highlight;
+    }
+}

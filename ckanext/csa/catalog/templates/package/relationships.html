@@ -1,0 +1,79 @@
+{% extends 'package/edit_base.html' %}
+{% import 'macros/form.html' as form %}
+
+{% block subtitle %}{{ _('Relationships') }} - {{ super() }}{% endblock %}
+
+{% macro descriptions(prefix, values) %}
+  <div class="row">
+    {% for lang, label in [('en', _('Description (English)')), ('fr', _('Description (French)'))] %}
+      <div class="col-md-6">
+        {{ form.textarea('description_' ~ lang, id=prefix ~ '-' ~ lang, label=label, value=values.get(lang, ''), attrs={'rows': 3, 'maxlength': 4000}, classes=['control-full']) }}
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% block primary_content_inner %}
+  {% asset 'csa/csa-lineage-css' %}
+  <div class="csa-relationships">
+  <h1>{{ _('Relationships') }}</h1>
+  <p class="lead">{{ h.dataset_display_name(pkg) }}</p>
+  <p>{% link_for _('View lineage'), named_route='csa_catalog.dataset_lineage', id=pkg.name, icon='sitemap' %}</p>
+  {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+  <section class="panel panel-primary">
+    <div class="panel-heading"><h2 class="panel-title">{{ _('Add relationship') }}</h2></div>
+    <form method="post" class="panel-body" id="relationship-add">
+      {{ h.csrf_input() }}
+      {% set adding = posted.get('operation') == 'add' %}
+      <div class="form-group">
+        <label for="relationship-type">{{ _('This dataset') }}</label>
+        <select id="relationship-type" name="relation_type" class="form-control" required>
+          <option value="">{{ _('Choose a relationship type') }}</option>
+          {% for value, label in labels.items() %}
+            <option value="{{ value }}"{% if adding and posted.get('relation_type') == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group control-full">
+        <label for="relationship-dataset">{{ _('Related dataset') }}</label>
+        <select id="relationship-dataset" name="object_id" class="form-control" data-module="autocomplete" required>
+          <option value="">{{ _('Choose a related dataset') }}</option>
+          {% for value, label in choices %}
+            <option value="{{ value }}"{% if adding and posted.get('object_id') == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {{ descriptions('new-description', {'en': posted.get('description_en', ''), 'fr': posted.get('description_fr', '')} if adding else {}) }}
+      <button class="btn btn-primary" type="submit" name="operation" value="add"{% if not choices %} disabled{% endif %}>{{ _('Add relationship') }}</button>
+      {% if not choices %}<p class="mrgn-tp-md">{{ _('No other datasets are available for you to edit.') }}</p>{% endif %}
+    </form>
+  </section>
+  {% for row in rows %}
+    <section class="panel panel-default">
+      <div class="panel-heading">
+        <h2 class="panel-title">{{ row.label }} — {% link_for row.title, named_route='dataset.read', id=row.name %}</h2>
+      </div>
+      {% if row.editable %}
+        <form method="post" class="panel-body" data-relationship="{{ row.object_id }}:{{ row.relation_type }}">
+          {{ h.csrf_input() }}
+          <input type="hidden" name="object_id" value="{{ row.object_id }}">
+          <input type="hidden" name="relation_type" value="{{ row.relation_type }}">
+          {% set editing = posted.get('operation') == 'save' and posted.get('object_id') == row.object_id and posted.get('relation_type') == row.relation_type %}
+          {{ descriptions('description-' ~ loop.index, {'en': posted.get('description_en', ''), 'fr': posted.get('description_fr', '')} if editing else row.description) }}
+          <div class="csa-relationship-actions">
+            <button class="btn btn-primary" type="submit" name="operation" value="save">{{ _('Save description') }}</button>
+            <button class="btn btn-danger" type="submit" name="operation" value="remove" formnovalidate>{{ _('Remove relationship') }}</button>
+          </div>
+        </form>
+      {% else %}
+        <div class="panel-body">
+          {% for lang in ['en', 'fr'] %}{% if row.description.get(lang) %}<p lang="{{ lang }}">{{ row.description[lang] }}</p>{% endif %}{% endfor %}
+          <p>{{ _('You need permission to edit both datasets.') }}</p>
+        </div>
+      {% endif %}
+    </section>
+  {% else %}
+    <p>{{ _('No relationships yet.') }}</p>
+  {% endfor %}
+  </div>
+{% endblock %}

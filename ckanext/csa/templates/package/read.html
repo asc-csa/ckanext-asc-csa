@@ -4,7 +4,6 @@
 
 {% block primary_content_inner %}
   {{ super() }}
-  {% block similar_datasets %}{% endblock %}
   {% block package_description %}
     <h1 property="name" id="wb-cont">
       {% block page_heading %}
@@ -95,8 +94,6 @@
   {% block package_additional_info %}
     {% snippet "package/snippets/additional_info.html", pkg_dict=pkg %}
   {% endblock %}
-
-  {% block package_license %}{% endblock %}
 
 {% endblock %}
 

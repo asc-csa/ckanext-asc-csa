@@ -1,5 +1,10 @@
 {% ckan_extends %}
 
+{% block content_primary_nav %}
+  {{ super() }}
+  {{ h.build_nav_icon('csa_catalog.dataset_lineage', _('Lineage'), id=pkg.name, icon='sitemap') }}
+{% endblock %}
+
 {#- Data catalogue: governance status in the "Additional information" panel (#242). -#}
 {% block additional_information_extra %}
   {{ super() }}

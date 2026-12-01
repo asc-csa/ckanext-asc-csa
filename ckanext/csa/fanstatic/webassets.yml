@@ -16,3 +16,14 @@ wet_boew:
     - ../public/jquery.min.js
     - ../public/wet-boew/js/wet-boew.min.js
     - ../public/GCWeb/js/theme.min.js
+csa-lineage:
+  contents:
+    - vendor/dagre-3.1.3.min.js
+    - lineage.js
+  extra:
+    preload:
+      - base/main
+
+csa-lineage-css:
+  contents:
+    - lineage.css

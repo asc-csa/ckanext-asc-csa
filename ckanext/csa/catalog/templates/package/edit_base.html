@@ -1,0 +1,6 @@
+{% ckan_extends %}
+
+{% block content_primary_nav %}
+  {{ super() }}
+  {{ h.build_nav_icon('csa_catalog.dataset_relationships', _('Relationships'), id=pkg.name, icon='sitemap') }}
+{% endblock %}
